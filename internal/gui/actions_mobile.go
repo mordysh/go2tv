@@ -1111,6 +1111,9 @@ func volumeAction(screen *FyneScreen, up bool) {
 		if setVolume < 0 {
 			setVolume = 0
 		}
+		if setVolume > 100 {
+			setVolume = 100
+		}
 
 		stringVolume := strconv.Itoa(setVolume)
 

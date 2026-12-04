@@ -185,6 +185,12 @@ func (p *NewScreen) HandleKeyEvent(ev *tcell.EventKey) {
 		if ev.Key() == tcell.KeyPgUp {
 			setVolume = currentVolume + 1
 		}
+		if setVolume < 0 {
+			setVolume = 0
+		}
+		if setVolume > 100 {
+			setVolume = 100
+		}
 
 		stringVolume := strconv.Itoa(setVolume)
 

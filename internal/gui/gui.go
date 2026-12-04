@@ -97,6 +97,7 @@ type FyneScreen struct {
 	tvdata                   *soapcalls.TVPayload
 	dlnaQueueMu              sync.Mutex
 	dlnaQueueOperationMu     sync.Mutex
+	dlnaVolumeMu             sync.Mutex
 	torrent                  torrentUIState
 	torrentPlayPending       chan struct{}
 	tabs                     *container.AppTabs

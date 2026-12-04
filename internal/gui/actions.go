@@ -2907,6 +2907,9 @@ func volumeAction(screen *FyneScreen, up bool) {
 		}
 
 		// Handle DLNA volume
+		screen.dlnaVolumeMu.Lock()
+		defer screen.dlnaVolumeMu.Unlock()
+
 		if screen.renderingControlURL == "" {
 			check(screen, errors.New(lang.L("please select a device")))
 			return
@@ -2933,6 +2936,9 @@ func volumeAction(screen *FyneScreen, up bool) {
 
 		if setVolume < 0 {
 			setVolume = 0
+		}
+		if setVolume > 100 {
+			setVolume = 100
 		}
 
 		stringVolume := strconv.Itoa(setVolume)
